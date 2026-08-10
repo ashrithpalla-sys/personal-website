@@ -14,6 +14,13 @@ export function ThemeToggle() {
 
   const isDark = mounted && resolvedTheme === "dark";
 
+  useEffect(() => {
+    if (!mounted) return;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", isDark ? "#0a0a0a" : "#ffffff");
+  }, [isDark, mounted]);
+
   return (
     <button
       type="button"
